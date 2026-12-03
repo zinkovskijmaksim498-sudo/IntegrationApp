@@ -1,0 +1,40 @@
+<Window x:Class="IntegrationApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:IntegrationApp"
+        xmlns:c="clr-namespace:IntegrationApp"
+        Title="Лабораторна робота №4: Чисельне інтегрування" WindowStartupLocation="CenterScreen" Width="950" Height="650">
+    <Window.DataContext>
+        <local:MainViewModel />
+    </Window.DataContext>
+    <DockPanel Margin="10">
+        <StackPanel DockPanel.Dock="Left" Background="#F8F9FA" Width="190" Margin="0,0,10,0">
+            <TextBlock Text="Функція" />
+            <ComboBox ItemsSource="{Binding Functions}" SelectedItem="{Binding SelectedFunction}"
+                      DisplayMemberPath="Name" Margin="0,0,0,10" />
+            <TextBlock Text="Межа a" />
+            <TextBox Text="{Binding A, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock Text="Межа b" />
+            <TextBox Text="{Binding B, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock Text="Кількість інтервалів n" />
+            <TextBox Text="{Binding N, UpdateSourceTrigger=PropertyChanged}" />
+            <Button Content="Порівняти всі методи" Command="{Binding CalculateCommand}" />
+            <TextBlock Text="Окремий метод" Margin="0,10,0,0" />
+            <ComboBox ItemsSource="{Binding Integrators}" SelectedItem="{Binding SelectedIntegrator}"
+                      DisplayMemberPath="Name" />
+            <Button Content="Обчислити обраним" Command="{Binding CalculateSelectedCommand}" />
+            <TextBlock Text="{Binding SelectedResult}" TextWrapping="Wrap" />
+        </StackPanel>
+        <TextBlock DockPanel.Dock="Bottom" Text="{Binding Status}" TextWrapping="Wrap" />
+        <DataGrid DockPanel.Dock="Top" Height="130" ItemsSource="{Binding Results}" IsReadOnly="True"
+                  AutoGenerateColumns="False" Margin="0,0,0,8">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Метод" Binding="{Binding Method}" Width="*" />
+                <DataGridTextColumn Header="Результат" Binding="{Binding Value}" Width="2*" />
+                <DataGridTextColumn Header="Абс. похибка" Binding="{Binding AbsoluteError}" Width="*" />
+                <DataGridTextColumn Header="Відн. похибка" Binding="{Binding RelativeError}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+        <c:PlotCanvas Series="{Binding ErrorCurves}" />
+    </DockPanel>
+</Window>
